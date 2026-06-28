@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>物流查件系統</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="meta">Pro360 物流查件系統</p>
+          <h1>查詢貨運進度</h1>
+          <p class="description">輸入單號即可查看貨件目前狀態與最新位置。</p>
+        </div>
+      </header>
+
+      <section class="search-panel">
+        <div class="input-group">
+          <label for="tracking">查件單號</label>
+          <input id="tracking" placeholder="例如 PRO360123456" />
+        </div>
+        <button id="searchButton">查件</button>
+      </section>
+
+      <section class="status-filters">
+        <button data-status="全部" class="active">全部</button>
+        <button data-status="已揀貨">已揀貨</button>
+        <button data-status="運送中">運送中</button>
+        <button data-status="已送達">已送達</button>
+      </section>
+
+      <section id="resultSection" class="result-section">
+        <div class="empty-state">
+          <p>請輸入查件單號或選擇運送狀態開始查詢。</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
