@@ -4,35 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>物流查件系統</title>
-    <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body>
-    <div class="app-shell">
-      <header class="hero">
-        <div>
-          <p class="meta">Pro360 物流查件系統</p>
-          <h1>查詢貨運進度</h1>
-          <p class="description">輸入單號即可查看貨件目前狀態與最新位置。</p>
-        </div>
+  <body class="bg-slate-100 text-slate-900 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 py-10">
+      <header class="bg-white rounded-[2rem] p-8 shadow-[0_14px_40px_rgba(0,0,0,0.08)]">
+        <p class="text-emerald-700 font-semibold">Pro360 物流查件系統</p>
+        <h1 class="mt-4 text-4xl sm:text-5xl font-bold tracking-tight">查詢貨運進度</h1>
+        <p class="mt-4 text-slate-600 max-w-2xl leading-7">
+          輸入單號即可查看貨件目前狀態與最新位置。
+        </p>
       </header>
 
-      <section class="search-panel">
-        <div class="input-group">
-          <label for="tracking">查件單號</label>
-          <input id="tracking" placeholder="例如 PRO360123456" />
+      <section class="mt-10 grid gap-4 sm:grid-cols-[1fr_auto] items-end">
+        <div class="grid gap-3">
+          <label for="tracking" class="text-sm text-slate-500">查件單號</label>
+          <input
+            id="tracking"
+            placeholder="例如 PRO360123456"
+            class="w-full rounded-[1rem] border border-slate-300 bg-white px-5 py-4 text-base shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+          />
         </div>
-        <button id="searchButton">查件</button>
+        <button
+          id="searchButton"
+          class="rounded-[1rem] bg-emerald-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-700"
+        >
+          查件
+        </button>
       </section>
 
-      <section class="status-filters">
-        <button data-status="全部" class="active">全部</button>
-        <button data-status="已揀貨">已揀貨</button>
-        <button data-status="運送中">運送中</button>
-        <button data-status="已送達">已送達</button>
+      <section class="status-filters mt-8 flex flex-wrap gap-3">
+        <button data-status="全部" class="rounded-full bg-emerald-600 px-4 py-3 text-sm font-semibold text-white">全部</button>
+        <button data-status="已揀貨" class="rounded-full bg-slate-200 px-4 py-3 text-sm font-semibold text-slate-700">已揀貨</button>
+        <button data-status="運送中" class="rounded-full bg-slate-200 px-4 py-3 text-sm font-semibold text-slate-700">運送中</button>
+        <button data-status="已送達" class="rounded-full bg-slate-200 px-4 py-3 text-sm font-semibold text-slate-700">已送達</button>
       </section>
 
-      <section id="resultSection" class="result-section">
-        <div class="empty-state">
+      <section id="resultSection" class="mt-8 grid gap-6">
+        <div class="rounded-[1.5rem] bg-white p-10 text-center text-slate-500 shadow-lg shadow-slate-200/50">
           <p>請輸入查件單號或選擇運送狀態開始查詢。</p>
         </div>
       </section>
